@@ -5,6 +5,8 @@ import { Footer } from '@/features/home/components/composite/Footer';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { routing } from '@/features/i18/routing';
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
+import { Navbar } from '@/shared/components/primitive/Navbar';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -55,6 +57,13 @@ export default async function RootLayout({
     >
       <body className='font-sans min-h-screen flex flex-col'>
         <NextIntlClientProvider>
+          <Suspense
+            fallback={
+              <header className='sticky top-0 z-40 h-16 bg-white/95 backdrop-blur border-b border-surface-border' />
+            }
+          >
+            <Navbar />
+          </Suspense>
           {children}
           <Footer />
         </NextIntlClientProvider>

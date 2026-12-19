@@ -45,5 +45,44 @@
     "languagesDesc": "Switch seamlessly between English and Georgian (ქართული).",
     "copyright": "© 2026 ProfRating.ge — UI Template & Prototype (Sample Data)",
     "builtFor": "Built for Georgian students"
+  },
+  "universities": {
+    "title": "Universities in Georgia",
+    "subtitle": "Browse leading public and private universities in Tbilisi. Click any card to view its professors.",
+    "searchPlaceholder": "Search university name or code...",
+    "filterAll": "All",
+    "filterPublic": "Public",
+    "filterPrivate": "Private",
+    "filterTbilisi": "Tbilisi",
+    "sortBy": "Sort by:",
+    "sortRating": "Highest Rated",
+    "sortReviews": "Most Reviews",
+    "sortAlpha": "Alphabetical (A–Z)",
+    "cityTbilisi": "Tbilisi",
+    "typePublic": "Public University",
+    "typePrivate": "Private University",
+    "faculties": "{count} Faculties",
+    "reviews": "{count} reviews",
+    "empty": "No universities match your search."
+  },
+  "nav": {
+    "brandSub": "Georgia Universities",
+    "home": "Home",
+    "universities": "Universities",
+    "professors": "Professors",
+    "rate": "Rate a Prof",
+    "login": "Log In",
+    "signup": "Sign Up",
+    "toggleMenu": "Toggle navigation menu"
+  },
+  "auth": {
+    "loginTitle": "Welcome back",
+    "signupTitle": "Create your account",
+    "subtitle": "Preview modal — no real account required for this UI template.",
+    "email": "University Email",
+    "emailPlaceholder": "student@tsu.ge",
+    "password": "Password",
+    "continue": "Continue",
+    "close": "Close modal"
   }
 }
