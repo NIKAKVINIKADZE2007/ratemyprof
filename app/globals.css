@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-crimson: #C81E3A;
+  --color-brand-crimson-dark: #9F1239;
+  --color-brand-crimson-soft: #FFF1F2;
+  --color-brand-indigo: #1E3A8A;
+  --color-brand-indigo-soft: #EFF6FF;
+
+  --color-surface-bg: #F8FAFC;
+  --color-surface-card: #FFFFFF;
+  --color-surface-border: #E2E8F0;
+  --color-surface-ink: #0F172A;
+  --color-surface-slate: #475569;
+
+  --color-rating-good: #10B981;
+  --color-rating-good-bg: #DCFCE7;
+  --color-rating-mid: #F59E0B;
+  --color-rating-mid-bg: #FEF3C7;
+  --color-rating-bad: #EF4444;
+  --color-rating-bad-bg: #FEE2E2;
+
+  --font-sans: var(--font-plus-jakarta-sans), var(--font-noto-sans-georgian), var(--font-inter), sans-serif;
+
+  --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+}
+
+body {
+  background-color: #F8FAFC;
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.22s ease-out;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
