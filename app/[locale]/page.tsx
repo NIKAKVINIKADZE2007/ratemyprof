@@ -5,22 +5,17 @@ import { RecentReviewsSection } from '@/features/home/components/composite/Recen
 import { StatsStrip } from '@/features/home/components/composite/StatsStrip';
 import { TopUniversitiesSection } from '@/features/home/components/composite/TopUniversitiesSection';
 import { Locale } from '@/features/home/types';
+import { getLocale } from 'next-intl/server';
 
 interface HomePageProps {
   searchParams: Promise<{ lang?: string }>;
 }
 
-export default async function HomePage({ searchParams }: HomePageProps) {
-  const { lang } = await searchParams;
-  const locale: Locale = lang === 'ka' ? 'ka' : 'en';
+export default async function HomePage() {
+  const locale = (await getLocale()) as Locale;
 
-  const {
-    copy,
-    universities,
-    topUniversities,
-    professorSummaries,
-    recentReviews,
-  } = await getHomePageData(locale);
+  const { universities, topUniversities, professorSummaries, recentReviews } =
+    await getHomePageData(locale);
 
   return (
     <main className='flex-1 w-full animate-fade-in'>
@@ -28,16 +23,11 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         universities={universities}
         professors={professorSummaries}
         locale={locale}
-        copy={copy}
       />
-      <StatsStrip copy={copy} />
-      <TopUniversitiesSection
-        universities={topUniversities}
-        locale={locale}
-        copy={copy}
-      />
-      <HowItWorksSection copy={copy} />
-      <RecentReviewsSection reviews={recentReviews} copy={copy} />
+      <StatsStrip />
+      <TopUniversitiesSection universities={topUniversities} locale={locale} />
+      <HowItWorksSection />
+      <RecentReviewsSection reviews={recentReviews} />
     </main>
   );
 }
