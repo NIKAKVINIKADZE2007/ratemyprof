@@ -10,29 +10,20 @@ import type {
   SearchMode,
   University,
 } from '../../types';
+import { useTranslations } from 'next-intl';
 
 interface HeroSearchBarProps {
   universities: University[];
   professors: ProfessorSearchSummary[];
   locale: Locale;
-  copy: Pick<
-    HomeCopy,
-    | 'searchByProf'
-    | 'searchByUni'
-    | 'searchBtn'
-    | 'placeholderProf'
-    | 'placeholderUni'
-    | 'noProfsFound'
-    | 'noUnisFound'
-  >;
 }
 
 export function HeroSearchBar({
   universities,
   professors,
   locale,
-  copy,
 }: HeroSearchBarProps) {
+  const t = useTranslations('home');
   const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -59,7 +50,7 @@ export function HeroSearchBar({
     ? professors.filter(
         (p) =>
           p.name.toLowerCase().includes(normalized) ||
-          p.dept.toLowerCase().includes(normalized)
+          p.dept.toLowerCase().includes(normalized),
       )
     : [];
 
@@ -68,7 +59,7 @@ export function HeroSearchBar({
         (u) =>
           u.name.toLowerCase().includes(normalized) ||
           u.code.toLowerCase().includes(normalized) ||
-          u.nameKa.includes(query.trim())
+          u.nameKa.includes(query.trim()),
       )
     : [];
 
@@ -76,10 +67,16 @@ export function HeroSearchBar({
     const trimmed = query.trim();
     setIsOpen(false);
     if (mode === 'professor') {
-      router.push(trimmed ? `/professors?q=${encodeURIComponent(trimmed)}` : '/professors');
+      router.push(
+        trimmed
+          ? `/professors?q=${encodeURIComponent(trimmed)}`
+          : '/professors',
+      );
     } else {
       router.push(
-        trimmed ? `/universities?q=${encodeURIComponent(trimmed)}` : '/universities'
+        trimmed
+          ? `/universities?q=${encodeURIComponent(trimmed)}`
+          : '/universities',
       );
     }
   }
@@ -87,12 +84,12 @@ export function HeroSearchBar({
   return (
     <div
       ref={containerRef}
-      className="max-w-2xl mx-auto bg-white p-2 rounded-2xl border border-slate-200 shadow-lg relative text-left"
+      className='max-w-2xl mx-auto bg-white p-2 rounded-2xl border border-slate-200 shadow-lg relative text-left'
     >
       {/* Mode Toggle */}
-      <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl w-fit mb-2">
+      <div className='flex items-center gap-1 p-1 bg-slate-100 rounded-xl w-fit mb-2'>
         <button
-          type="button"
+          type='button'
           onClick={() => setMode('professor')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
             mode === 'professor'
@@ -100,10 +97,10 @@ export function HeroSearchBar({
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          {copy.searchByProf}
+          {t('searchByProf')}
         </button>
         <button
-          type="button"
+          type='button'
           onClick={() => setMode('university')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
             mode === 'university'
@@ -111,24 +108,24 @@ export function HeroSearchBar({
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          {copy.searchByUni}
+          {t('searchByUni')}
         </button>
       </div>
 
       {/* Input Row */}
-      <div className="flex items-center gap-2 px-2 pb-1">
+      <div className='flex items-center gap-2 px-2 pb-1'>
         <svg
-          className="w-5 h-5 text-slate-400 shrink-0"
-          fill="none"
-          stroke="currentColor"
+          className='w-5 h-5 text-slate-400 shrink-0'
+          fill='none'
+          stroke='currentColor'
           strokeWidth={2}
-          viewBox="0 0 24 24"
+          viewBox='0 0 24 24'
         >
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.3-4.3" />
+          <circle cx='11' cy='11' r='8' />
+          <path d='m21 21-4.3-4.3' />
         </svg>
         <input
-          type="text"
+          type='text'
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -139,37 +136,39 @@ export function HeroSearchBar({
             if (e.key === 'Enter') handleSearchSubmit();
           }}
           placeholder={
-            mode === 'professor' ? copy.placeholderProf : copy.placeholderUni
+            mode === 'professor' ? t('placeholderProf') : t('placeholderUni')
           }
-          className="w-full py-2.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:outline-none bg-transparent"
+          className='w-full py-2.5 text-sm sm:text-base text-slate-900 placeholder:text-slate-400 focus:outline-none bg-transparent'
         />
         <button
-          type="button"
+          type='button'
           onClick={handleSearchSubmit}
-          className="shrink-0 px-5 py-2.5 rounded-xl bg-brand-crimson hover:bg-brand-crimson-dark text-white text-sm font-bold transition-colors"
+          className='shrink-0 px-5 py-2.5 rounded-xl bg-brand-crimson hover:bg-brand-crimson-dark text-white text-sm font-bold transition-colors'
         >
-          {copy.searchBtn}
+          {t('searchBtn')}
         </button>
       </div>
 
       {/* Live Autocomplete Dropdown */}
       {isOpen && normalized && (
-        <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden z-30 max-h-80 overflow-y-auto">
+        <div className='absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden z-30 max-h-80 overflow-y-auto'>
           {mode === 'professor' ? (
             matchingProfessors.length > 0 ? (
               matchingProfessors.map((prof) => (
                 <button
                   key={prof.id}
-                  type="button"
+                  type='button'
                   onClick={() => {
                     setIsOpen(false);
                     router.push(`/professors/${prof.id}`);
                   }}
-                  className="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-50 border-b border-slate-100 last:border-0 text-left"
+                  className='w-full px-4 py-3 flex items-center justify-between hover:bg-slate-50 border-b border-slate-100 last:border-0 text-left'
                 >
                   <div>
-                    <div className="text-sm font-bold text-slate-900">{prof.name}</div>
-                    <div className="text-xs text-slate-500">
+                    <div className='text-sm font-bold text-slate-900'>
+                      {prof.name}
+                    </div>
+                    <div className='text-xs text-slate-500'>
                       {prof.dept} • {prof.uniCode}
                     </div>
                   </div>
@@ -177,33 +176,33 @@ export function HeroSearchBar({
                 </button>
               ))
             ) : (
-              <div className="p-4 text-sm text-slate-500 text-center">
-                {copy.noProfsFound} &ldquo;{query}&rdquo;.
+              <div className='p-4 text-sm text-slate-500 text-center'>
+                {t('noProfsFound')} &ldquo;{query}&rdquo;.
               </div>
             )
           ) : matchingUniversities.length > 0 ? (
             matchingUniversities.map((uni) => (
               <button
                 key={uni.id}
-                type="button"
+                type='button'
                 onClick={() => {
                   setIsOpen(false);
                   router.push(`/professors?uni=${uni.id}`);
                 }}
-                className="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-50 border-b border-slate-100 last:border-0 text-left"
+                className='w-full px-4 py-3 flex items-center justify-between hover:bg-slate-50 border-b border-slate-100 last:border-0 text-left'
               >
-                <div className="flex items-center gap-3">
+                <div className='flex items-center gap-3'>
                   <span
-                    className="w-8 h-8 rounded-lg text-white text-xs font-extrabold flex items-center justify-center shrink-0"
+                    className='w-8 h-8 rounded-lg text-white text-xs font-extrabold flex items-center justify-center shrink-0'
                     style={{ backgroundColor: uni.color }}
                   >
                     {uni.code.slice(0, 2)}
                   </span>
                   <div>
-                    <div className="text-sm font-bold text-slate-900">
+                    <div className='text-sm font-bold text-slate-900'>
                       {locale === 'ka' ? uni.nameKa : uni.name}
                     </div>
-                    <div className="text-xs text-slate-500">
+                    <div className='text-xs text-slate-500'>
                       {uni.city} • {uni.type}
                     </div>
                   </div>
@@ -212,8 +211,8 @@ export function HeroSearchBar({
               </button>
             ))
           ) : (
-            <div className="p-4 text-sm text-slate-500 text-center">
-              {copy.noUnisFound}
+            <div className='p-4 text-sm text-slate-500 text-center'>
+              {t('noUnisFound')}
             </div>
           )}
         </div>
