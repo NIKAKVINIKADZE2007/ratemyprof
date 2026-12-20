@@ -21,7 +21,7 @@ export function UniversityCard({ university }: UniversityCardProps) {
 
   return (
     <Link
-      href={`/professors?uni=${university.id}`}
+      href={`/universities/${university.id}`}
       className='group bg-white rounded-2xl border border-surface-border p-5 shadow-card hover:shadow-card-hover hover:border-slate-300 transition-all flex flex-col'
     >
       <div className='flex items-start justify-between gap-3 mb-4'>
