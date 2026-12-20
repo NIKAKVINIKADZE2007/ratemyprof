@@ -372,5 +372,112 @@
       "resetSent": "Password reset link sent (demo).",
       "facultySubmitted": "Verification request submitted! Our team reviews faculty requests within 24–48h."
     }
+  },
+  "universityDetail": {
+    "demoNotice": "Mock data notice: Official university names, locations, founding years, and faculty/school names for TSU & IliaUni are real. Ratings, counts, lecturer entries, and reviews are placeholder mock data.",
+    "hero": {
+      "breadcrumbRoot": "Universities",
+      "public": "Public",
+      "private": "Private",
+      "founded": "Est.",
+      "viewAllProfessors": "View all Professors",
+      "officialWebsite": "Official website",
+      "rate": "Rate",
+      "compare": "Compare"
+    },
+    "summary": {
+      "overall": "Overall",
+      "basedOn": "Based on {count} reviews",
+      "noReviewsYet": "No ratings yet",
+      "breakdownTitle": "Campus Breakdown",
+      "legendLow": "Low (<3.0)",
+      "legendMixed": "Mixed (3.0–3.9)",
+      "legendGreat": "Great (≥4.0)"
+    },
+    "metrics": {
+      "reputation": "Reputation",
+      "location": "Location",
+      "opportunities": "Opportunities",
+      "facilities": "Facilities",
+      "internet": "Internet",
+      "admin": "Admin & Services",
+      "food": "Food",
+      "clubs": "Clubs",
+      "social": "Social",
+      "happiness": "Happiness",
+      "safety": "Safety"
+    },
+    "faculties": {
+      "title": "Top Faculties",
+      "all": "All Faculties",
+      "hint": "Click a faculty to filter professors & reviews",
+      "professorsCount": "{count} professors",
+      "empty": "No faculties listed in this preview yet."
+    },
+    "professors": {
+      "title": "Professors at {school}",
+      "sortRating": "Highest Rated",
+      "sortReviews": "Most Reviewed",
+      "addMissing": "+ Add Missing Professor",
+      "wouldTakeAgain": "Would take again",
+      "difficulty": "Difficulty",
+      "reviews": "{count} reviews",
+      "emptyTitle": "No demo professors listed in this faculty yet",
+      "emptyBody": "Be the first to add a lecturer so classmates can start sharing honest reviews.",
+      "addBtn": "Add a Professor"
+    },
+    "reviews": {
+      "title": "{count} Campus Ratings (Demo)",
+      "sortNewest": "Newest",
+      "sortHighest": "Highest Rated",
+      "sortLowest": "Lowest Rated",
+      "sortHelpful": "Most Helpful",
+      "overall": "Overall",
+      "helpful": "Helpful",
+      "reportTitle": "Report this review",
+      "reportSubmit": "Submit Flag",
+      "flaggedBadge": "Flagged",
+      "flaggedDone": "Review flagged for moderation review.",
+      "reasons": {
+        "spam": "Spam or fake review",
+        "offensive": "Offensive language",
+        "wrongSchool": "Wrong university",
+        "personalInfo": "Contains personal info"
+      },
+      "emptyTitle": "No campus reviews yet",
+      "emptyBody": "Be the first student to rate facilities, internet, admin services, and campus life.",
+      "rateFirst": "Be the first to rate"
+    },
+    "rateModal": {
+      "title": "Rate {school}",
+      "liveOverall": "Live Overall Score",
+      "liveHint": "Click the 1–5 blocks below to rate each category.",
+      "facultyLabel": "Faculty (Optional)",
+      "allFaculties": "General / All Campus",
+      "commentLabel": "Your Review",
+      "commentPlaceholder": "Share honest feedback about campus facilities, internet, admin queues, student clubs, and safety...",
+      "guidelines": "Anonymous & constructive: Avoid personal attacks or sharing private phone numbers/emails.",
+      "submit": "Submit Rating",
+      "success": "Rating added live! Campus averages recalculated.",
+      "rateCategoryAria": "{category} {score} out of 5",
+      "errors": {
+        "commentMin": "Please write at least 10 characters about your campus experience."
+      }
+    },
+    "compareModal": {
+      "title": "Compare Universities",
+      "subtitle": "Side-by-side campus breakdown ({first} vs {second} demo data)",
+      "category": "Category",
+      "reviewsLabel": "reviews",
+      "facultiesLabel": "faculties",
+      "close": "Close modal"
+    },
+    "footer": {
+      "disclaimer": "Official university names, locations, founding years, and faculty/school names for TSU and IliaUni are real. All ratings, review counts, lecturer entries, and reviews shown in this UI prototype are placeholder mock data."
+    },
+    "common": {
+      "cancel": "Cancel",
+      "close": "Close modal"
+    }
   }
 }

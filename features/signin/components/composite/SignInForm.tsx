@@ -3,23 +3,14 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
-import { detectUniversity } from '../../api';
 
-import { PasswordInput } from '../primitive/PasswordInput';
-import type { AuthView, UniversityDomainInfo } from '../../types';
-import { AuthErrorKey, signInSchema, SignInValues } from '../../schema';
+import { SignInFormProps } from '../../types';
+import { PasswordInput } from '@/features/auth/components/primitive/PasswordInput';
+import { detectUniversity } from '@/features/auth/api';
+import { SignInValues, signInSchema } from '../../schema';
+import { AuthErrorKey } from '@/features/auth/schema';
 
-interface SignInFormProps {
-  onSwitchView: (view: AuthView) => void;
-  onSuccess: (email: string, uni: UniversityDomainInfo | null) => void;
-  onGoogleSuccess: () => void;
-}
-
-export function SignInForm({
-  onSwitchView,
-  onSuccess,
-  onGoogleSuccess,
-}: SignInFormProps) {
+export function SignInForm() {
   const t = useTranslations('authPage');
   const {
     register,
@@ -32,25 +23,33 @@ export function SignInForm({
 
   function onSubmit(data: SignInValues) {
     const detection = detectUniversity(data.email);
-    onSuccess(
-      data.email,
-      detection?.verifiedEligible
-        ? {
-            short: detection.short,
-            nameEn: detection.nameEn,
-            nameKa: detection.nameKa,
-          }
-        : null,
-    );
   }
 
   return (
     <div className='animate-fade-in'>
-      <div className='mb-6'>
-        <h2 className='text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white'>
+      <div className='mb-7'>
+        <div
+          className='mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 ring-1 ring-rose-100 '
+          aria-hidden='true'
+        >
+          <svg
+            className='h-5 w-5'
+            viewBox='0 0 24 24'
+            fill='none'
+            stroke='currentColor'
+            strokeWidth='1.8'
+          >
+            <path
+              strokeLinecap='round'
+              strokeLinejoin='round'
+              d='M15.75 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.1a7.5 7.5 0 0 1 15 0A17.9 17.9 0 0 1 12 21.75c-2.65 0-5.17-.57-7.5-1.65Z'
+            />
+          </svg>
+        </div>
+        <h2 className='text-2xl font-extrabold tracking-tight text-slate-900 sm:text-[1.75rem]'>
           {t('signinTitle')}
         </h2>
-        <p className='text-sm text-slate-500 dark:text-slate-400 mt-1'>
+        <p className='text-sm text-slate-500 mt-1'>
           {t('signinSub')}
         </p>
       </div>
@@ -58,8 +57,7 @@ export function SignInForm({
       {/* Google OAuth Button */}
       <button
         type='button'
-        onClick={onGoogleSuccess}
-        className='w-full py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-sm font-semibold text-slate-700 dark:text-slate-100 transition-all flex items-center justify-center gap-2.5 shadow-sm min-h-[46px]'
+        className='flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm transition duration-200 hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-500/10'
       >
         <svg className='w-4 h-4 shrink-0' viewBox='0 0 24 24'>
           <path
@@ -83,22 +81,22 @@ export function SignInForm({
       </button>
 
       {/* Divider */}
-      <div className='relative my-5'>
+      <div className='relative my-6'>
         <div className='absolute inset-0 flex items-center'>
-          <div className='w-full border-t border-slate-200 dark:border-slate-800' />
+          <div className='w-full border-t border-slate-200' />
         </div>
         <div className='relative flex justify-center text-xs'>
-          <span className='px-3 bg-white dark:bg-slate-900 text-slate-400 font-medium'>
+          <span className='px-3 bg-white text-slate-400 font-medium'>
             {t('orDivider')}
           </span>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className='space-y-4' noValidate>
+      <form onSubmit={handleSubmit(onSubmit)} className='space-y-5' noValidate>
         <div>
           <label
             htmlFor='signin-email'
-            className='block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5'
+            className='block text-xs font-bold text-slate-700 mb-1.5'
           >
             {t('labelEmail')}
           </label>
@@ -109,10 +107,10 @@ export function SignInForm({
             placeholder={t('emailPlaceholder')}
             aria-invalid={Boolean(errors.email)}
             {...register('email')}
-            className='w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500 transition-shadow'
+            className='w-full rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3.5 text-sm text-slate-900 shadow-sm shadow-slate-950/[0.02] outline-none transition duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-rose-400 focus:bg-white focus:ring-4 focus:ring-rose-500/10'
           />
           {errors.email?.message && (
-            <p className='text-[11px] font-semibold text-rose-600 dark:text-rose-400 mt-1'>
+            <p className='text-[11px] font-semibold text-rose-600 mt-1'>
               {t(errors.email.message as AuthErrorKey)}
             </p>
           )}
@@ -122,14 +120,13 @@ export function SignInForm({
           <div className='flex items-center justify-between mb-1.5'>
             <label
               htmlFor='signin-password'
-              className='text-xs font-bold text-slate-700 dark:text-slate-300'
+              className='text-xs font-bold text-slate-700'
             >
               {t('labelPassword')}
             </label>
             <button
               type='button'
-              onClick={() => onSwitchView('forgot')}
-              className='text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline'
+              className='text-xs font-semibold text-rose-600 hover:underline'
             >
               {t('btnForgot')}
             </button>
@@ -139,10 +136,11 @@ export function SignInForm({
             placeholder={t('passwordPlaceholder')}
             autoComplete='current-password'
             aria-invalid={Boolean(errors.password)}
+            className='w-full rounded-xl border border-slate-200 bg-slate-50/80 py-3.5 pl-4 pr-11 text-sm text-slate-900 shadow-sm shadow-slate-950/[0.02] outline-none transition duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-rose-400 focus:bg-white focus:ring-4 focus:ring-rose-500/10'
             {...register('password')}
           />
           {errors.password?.message && (
-            <p className='text-[11px] font-semibold text-rose-600 dark:text-rose-400 mt-1'>
+            <p className='text-[11px] font-semibold text-rose-600 mt-1'>
               {t(errors.password.message as AuthErrorKey)}
             </p>
           )}
@@ -152,9 +150,9 @@ export function SignInForm({
           <input
             type='checkbox'
             {...register('rememberMe')}
-            className='w-4 h-4 rounded border-slate-300 dark:border-slate-600 accent-rose-600'
+            className='w-4 h-4 rounded border-slate-300 accent-rose-600'
           />
-          <span className='text-xs font-medium text-slate-600 dark:text-slate-400'>
+          <span className='text-xs font-medium text-slate-600'>
             {t('labelRemember')}
           </span>
         </label>
@@ -162,18 +160,17 @@ export function SignInForm({
         <button
           type='submit'
           disabled={isSubmitting}
-          className='w-full py-3.5 px-4 rounded-xl bg-slate-900 dark:bg-rose-600 hover:bg-rose-600 dark:hover:bg-rose-500 disabled:opacity-60 text-white text-sm font-bold shadow-md transition-all min-h-[48px]'
+          className='mt-1 min-h-[50px] w-full rounded-xl bg-rose-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-rose-600/20 transition duration-200 hover:-translate-y-0.5 hover:bg-rose-700 hover:shadow-rose-600/30 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-500/25 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0'
         >
           {t('btnSignInSubmit')}
         </button>
       </form>
 
-      <p className='text-center text-xs text-slate-500 dark:text-slate-400 mt-6'>
+      <p className='text-center text-xs text-slate-500 mt-6'>
         {t('newHereText')}{' '}
         <button
           type='button'
-          onClick={() => onSwitchView('signup')}
-          className='font-bold text-rose-600 dark:text-rose-400 hover:underline'
+          className='font-bold text-rose-600 hover:underline'
         >
           {t('newHereLink')}
         </button>
