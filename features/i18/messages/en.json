@@ -479,5 +479,159 @@
       "cancel": "Cancel",
       "close": "Close modal"
     }
+  },
+  "dashboard": {
+    "nav": {
+      "universities": "Universities",
+      "professors": "Professors",
+      "dashboard": "My Dashboard"
+    },
+    "profile": {
+      "verified": "Verified .edu.ge",
+      "privacyNote": "Your name & email are private — reviews are always anonymous.",
+      "kpiReviews": "My Reviews",
+      "kpiReviewsSub": "{prof} prof · {campus} campus",
+      "kpiSaved": "Saved Professors",
+      "kpiSavedSub": "Registration shortlist",
+      "kpiHelpful": "Helpful Votes",
+      "kpiHelpfulSub": "Across your reviews"
+    },
+    "sidebar": {
+      "exploreTitle": "Explore Directory",
+      "exploreBody": "Looking for more courses? Browse verified universities and lecturer ratings across Georgia."
+    },
+    "tabs": {
+      "reviews": "My Reviews",
+      "saved": "Saved Professors",
+      "settings": "Account & Language"
+    },
+    "reviews": {
+      "filterAll": "All",
+      "filterProf": "Professors",
+      "filterCampus": "Universities",
+      "sortNewest": "Newest",
+      "sortHighest": "Highest Rated",
+      "sortHelpful": "Most Helpful",
+      "rateNew": "+ Rate New",
+      "statusPublished": "Published",
+      "statusUnderReview": "Under Review",
+      "campusBadge": "Campus Review",
+      "quality": "Quality",
+      "overall": "Overall",
+      "difficulty": "Difficulty",
+      "wouldTakeAgain": "Would take again",
+      "yes": "Yes",
+      "no": "No",
+      "helpfulCount": "{count} helpful",
+      "anonymous": "Posted anonymously",
+      "edit": "Edit",
+      "delete": "Delete",
+      "modAlertTitle": "{count, plural, one {# review is} other {# reviews are}} awaiting quick moderation",
+      "modAlertBody": "Your review for {name} is currently Under Review. Our team checks tone guidelines within 24 hours — you can still edit or delete it anytime.",
+      "modHint": "Awaiting quick moderation — click Edit to adjust wording if needed.",
+      "emptyTitle": "No reviews match this view",
+      "emptyBody": "Share honest feedback about your professors or campus facilities to help fellow students during registration week.",
+      "emptyCta": "Write Your First Review",
+      "clearFilter": "Show All Reviews"
+    },
+    "metrics": {
+      "reputation": "Reputation",
+      "location": "Location",
+      "opportunities": "Opportunities",
+      "facilities": "Facilities",
+      "internet": "Internet",
+      "admin": "Admin & Services",
+      "food": "Food",
+      "clubs": "Clubs",
+      "social": "Social",
+      "happiness": "Happiness",
+      "safety": "Safety"
+    },
+    "saved": {
+      "bannerTitle": "Course Registration Shortlist",
+      "bannerBody": "Compare scores, jot down section notes, and copy your list before registration opens.",
+      "copyShortlist": "Copy Shortlist",
+      "compareBtn": "Compare ({count}/3)",
+      "searchPlaceholder": "Search saved lecturer, course, or university...",
+      "allUnis": "All",
+      "allPriorities": "All Priorities",
+      "priorityTop": "Top Choice",
+      "prioritySpring": "Spring 2027",
+      "priorityBackup": "Backup",
+      "sortHighest": "Highest Rated",
+      "sortEasiest": "Easiest First",
+      "sortReviewed": "Most Reviewed",
+      "difficulty": "Difficulty",
+      "takeAgain": "Take again",
+      "reviews": "Reviews",
+      "noteLabel": "Personal Note",
+      "notePlaceholder": "Add section timing or registration reminder...",
+      "saveNote": "Save",
+      "rateBtn": "Rate",
+      "removeBtn": "Remove",
+      "cycleHint": "Click to cycle priority",
+      "compareSelect": "Compare",
+      "emptyTitle": "Your registration shortlist is empty",
+      "emptyBody": "Bookmark professors from university pages or search results to compare them side-by-side before registration week.",
+      "emptyCta": "Browse Professors",
+      "resetFilters": "Reset Filters"
+    },
+    "editProfModal": {
+      "title": "Edit Professor Review",
+      "courseCode": "Course Code",
+      "wouldTakeAgain": "Would Take Again?",
+      "quality": "Quality (1–5)",
+      "difficulty": "Difficulty (1–5)",
+      "tagsLabel": "Tags (select up to 3)",
+      "commentLabel": "Your Review",
+      "commentErr": "Please write at least 15 characters."
+    },
+    "editCampusModal": {
+      "title": "Edit Campus Review",
+      "liveOverall": "Live Overall Score",
+      "liveHint": "Click the 1–5 blocks below to update each category."
+    },
+    "deleteModal": {
+      "title": "Delete this review?",
+      "body": "Are you sure you want to delete your review for {name}? You can undo right after deleting.",
+      "confirm": "Delete Review"
+    },
+    "compareModal": {
+      "title": "Compare Selected Professors",
+      "subtitle": "Highest score & lowest difficulty are highlighted in green.",
+      "metric": "Metric",
+      "score": "Overall Score",
+      "difficulty": "Difficulty",
+      "takeAgain": "Would Take Again",
+      "reviews": "Review Count",
+      "department": "Department",
+      "priority": "Priority",
+      "note": "Personal Note"
+    },
+    "rateNewModal": {
+      "title": "What would you like to rate?",
+      "profTitle": "Rate a Professor",
+      "profBody": "Share quality, difficulty, tags, and exam advice anonymously.",
+      "uniTitle": "Rate a University Campus",
+      "uniBody": "Score facilities, internet, admin services, clubs, and safety."
+    },
+    "toasts": {
+      "reviewUpdated": "Review updated!",
+      "reviewDeleted": "Review deleted.",
+      "reviewRestored": "Review restored!",
+      "profRemoved": "Removed from shortlist.",
+      "profRestored": "Professor restored to shortlist.",
+      "noteSaved": "Personal note saved.",
+      "priorityUpdated": "Priority updated to {p}.",
+      "compareLimit": "You can compare up to 3 professors at once.",
+      "shortlistCopied": "Shortlist copied to clipboard!",
+      "shortlistCopyFailed": "Could not copy shortlist.",
+      "undo": "Undo"
+    },
+    "common": {
+      "cancel": "Cancel",
+      "saveChanges": "Save Changes",
+      "close": "Close"
+    }
   }
 }
