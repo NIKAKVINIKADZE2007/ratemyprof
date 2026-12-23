@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { href: '/universities', key: 'universities' },
   { href: '/professors', key: 'professors' },
   { href: '/rate', key: 'rate' },
+  { href: '/dashboard', key: 'dashboard' },
 ] as const;
 
 export function Navbar() {

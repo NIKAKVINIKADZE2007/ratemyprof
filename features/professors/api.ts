@@ -196,6 +196,10 @@ const MOCK_PROFESSORS: Professor[] = [
   },
 ];
 
+export function getMockProfessors(): Professor[] {
+  return MOCK_PROFESSORS;
+}
+
 export async function getProfessors(): Promise<Professor[]> {
   return MOCK_PROFESSORS;
 }

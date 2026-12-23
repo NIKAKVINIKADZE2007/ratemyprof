@@ -71,6 +71,7 @@
     "universities": "Universities",
     "professors": "Professors",
     "rate": "Rate a Prof",
+    "dashboard": "Dashboard",
     "login": "Log In",
     "signup": "Sign Up",
     "toggleMenu": "Toggle navigation menu"
@@ -632,6 +633,127 @@
       "cancel": "Cancel",
       "saveChanges": "Save Changes",
       "close": "Close"
+    }
+  },
+  "professorDetail": {
+    "demoBanner": "Demo preview: University names are real; lecturer names, scores, and reviews below are placeholder mock data.",
+    "breadcrumb": {
+      "home": "Home",
+      "professors": "Professors"
+    },
+    "hero": {
+      "overall": "Overall Quality",
+      "basedOn": "Based on {count} ratings",
+      "noRatings": "No ratings yet",
+      "wouldTakeAgain": "Would take again",
+      "difficulty": "Level of Difficulty",
+      "coursesLabel": "Courses",
+      "rate": "Rate",
+      "save": "Save",
+      "saved": "Saved",
+      "compare": "Compare",
+      "distTitle": "Rating Distribution",
+      "clearFilter": "Clear filter",
+      "topTags": "Top Tags"
+    },
+    "toolbar": {
+      "count": "{count} Student Ratings",
+      "allCourses": "All Courses",
+      "sortNewest": "Newest",
+      "sortHighest": "Highest Rated",
+      "sortLowest": "Lowest Rated",
+      "sortHelpful": "Most Helpful",
+      "starChip": "{star}★ only",
+      "clearAll": "Clear all",
+      "mandatoryPct": "Mandatory Attendance",
+      "commonGrade": "Most Common Grade"
+    },
+    "review": {
+      "quality": "Quality",
+      "difficulty": "Difficulty",
+      "takeAgainYes": "Would take again",
+      "takeAgainNo": "Would not take again",
+      "forCredit": "For Credit",
+      "attendance": "Attendance",
+      "mandatory": "Mandatory",
+      "optional": "Optional",
+      "grade": "Grade",
+      "yes": "Yes",
+      "no": "No",
+      "helpful": "Helpful",
+      "reportTitle": "Why are you reporting this review?",
+      "reportCancel": "Cancel",
+      "reportSubmit": "Submit",
+      "reportDone": "Flagged for moderation review.",
+      "reportAria": "Report review",
+      "reasons": {
+        "spam": "Spam or fake review",
+        "offensive": "Abusive language",
+        "wrongProfessor": "About the wrong lecturer",
+        "personalInfo": "Personal info"
+      }
+    },
+    "empty": {
+      "titleNoReviews": "No student reviews yet",
+      "titleFiltered": "No reviews match your filters",
+      "bodyNoReviews": "Be the first to share honest, constructive feedback about this lecturer for upcoming registration.",
+      "bodyFiltered": "Try clearing one or more active filters to view all ratings for this lecturer.",
+      "rateCta": "Rate this Professor",
+      "clearCta": "Clear filters"
+    },
+    "colleagues": {
+      "title": "Also in this Department",
+      "subtitle": "Click to preview profile",
+      "reviews": "{count} reviews",
+      "compare": "Compare"
+    },
+    "modal": {
+      "title": "Rate {name}",
+      "subtitle": "Keep feedback honest, specific, and focused on the course.",
+      "courseCode": "Course Code",
+      "quality": "Quality (1–5)",
+      "difficulty": "Difficulty (1–5)",
+      "wouldTakeAgain": "Would take again?",
+      "attendance": "Mandatory attendance?",
+      "grade": "Grade Received",
+      "gradeOptional": "Optional",
+      "tags": "Tags (select up to 3)",
+      "comment": "Your Review",
+      "commentPlaceholder": "How were the lectures, exams, grading fairness, and workload?",
+      "submit": "Post Review",
+      "errCourse": "Please enter a course code (at least 2 characters).",
+      "errComment": "Please write at least 15 characters so your review helps other students."
+    },
+    "compare": {
+      "title": "Compare Professors",
+      "subtitle": "Highest quality and lowest difficulty are highlighted in emerald.",
+      "metric": "Metric",
+      "quality": "Overall Quality",
+      "takeAgain": "Would Take Again %",
+      "difficulty": "Level of Difficulty",
+      "totalReviews": "Total Reviews",
+      "university": "University",
+      "topTags": "Top Tags"
+    },
+    "tags": {
+      "clearLectures": "Clear lectures",
+      "fairExams": "Fair exams",
+      "toughGrader": "Tough grader",
+      "practicalProjects": "Practical projects",
+      "fastFeedback": "Fast feedback",
+      "accessibleOutside": "Helpful in office hours",
+      "participationMatters": "Participation matters",
+      "highValue": "High value"
+    },
+    "toasts": {
+      "saved": "Saved to your registration shortlist!",
+      "unsaved": "Removed from saved professors.",
+      "posted": "Review posted! Scores & charts updated.",
+      "reported": "Review flagged for moderation."
+    },
+    "common": {
+      "cancel": "Cancel",
+      "close": "Close modal"
     }
   }
 }
