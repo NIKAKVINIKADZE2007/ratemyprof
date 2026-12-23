@@ -3,9 +3,8 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/features/i18/navigation';
-
+import { default as hrefLink } from 'next/link';
 import { NavTab } from '../primitive/NavTab';
-import { AuthModal, type AuthModalMode } from './AuthModal';
 import { LocaleSwitcher } from '@/features/i18/localSwitcher/LocalSwitcher';
 
 const NAV_ITEMS = [
@@ -13,22 +12,17 @@ const NAV_ITEMS = [
   { href: '/universities', key: 'universities' },
   { href: '/professors', key: 'professors' },
   { href: '/rate', key: 'rate' },
+  { href: '/dashboard', key: 'dashboard' },
 ] as const;
 
 export function Navbar() {
   const t = useTranslations('nav');
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [authMode, setAuthMode] = useState<AuthModalMode>(null);
 
   function isActive(href: string) {
     if (href === '/') return pathname === '/';
     return pathname === href || pathname.startsWith(`${href}/`);
-  }
-
-  function openAuth(mode: Exclude<AuthModalMode, null>) {
-    setMobileOpen(false);
-    setAuthMode(mode);
   }
 
   return (
@@ -82,21 +76,21 @@ export function Navbar() {
             <div className='flex items-center gap-2 sm:gap-3'>
               <LocaleSwitcher />
 
-              <button
+              <Link
+                href={'/signin'}
                 type='button'
-                onClick={() => openAuth('login')}
                 className='hidden sm:inline-flex px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors'
               >
                 {t('login')}
-              </button>
+              </Link>
 
-              <button
+              <Link
+                href={'/signup'}
                 type='button'
-                onClick={() => openAuth('signup')}
                 className='hidden sm:inline-flex px-4 py-2 rounded-xl text-sm font-semibold text-white bg-brand-indigo hover:bg-blue-900 transition-colors shadow-sm'
               >
                 {t('signup')}
-              </button>
+              </Link>
 
               {/* Mobile Menu Button */}
               <button
@@ -150,16 +144,14 @@ export function Navbar() {
               </nav>
 
               <div className='grid grid-cols-2 gap-2 sm:hidden'>
-                <button
-                  type='button'
-                  onClick={() => openAuth('login')}
+                <Link
                   className='py-2.5 rounded-xl text-sm font-semibold text-slate-700 border border-slate-200 hover:bg-slate-50 transition-colors'
+                  href={'/signin'}
                 >
                   {t('login')}
-                </button>
+                </Link>
                 <button
                   type='button'
-                  onClick={() => openAuth('signup')}
                   className='py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-indigo hover:bg-blue-900 transition-colors shadow-sm'
                 >
                   {t('signup')}
@@ -169,8 +161,6 @@ export function Navbar() {
           </div>
         )}
       </header>
-
-      <AuthModal mode={authMode} onClose={() => setAuthMode(null)} />
     </>
   );
 }
